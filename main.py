@@ -4,7 +4,9 @@ import queue
 import sys
 import threading
 import time
+from dataclasses import dataclass
 from datetime import datetime, time as dtime
+from typing import Mapping
 from pathlib import Path
 
 from faster_whisper import WhisperModel
@@ -48,6 +50,45 @@ SYSTEM_PROMPT = (
     "텍스트에 없는 내용은 절대 추가하거나 추론하지 마세요."
 )
 # ─────────────────────────────────────────────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class InferenceSettings:
+    whisper_model: str = WHISPER_MODEL_SIZE
+    cpu_threads: int = 0
+    beam_size: int = 5
+    ollama_keep_alive_seconds: int | None = None
+
+    def __post_init__(self):
+        if not isinstance(self.whisper_model, str) or not self.whisper_model.strip():
+            raise ValueError("COUNSEL_STT_MODEL must be a nonempty model name or path")
+        for name, value, minimum, maximum in (
+            ("COUNSEL_STT_CPU_THREADS", self.cpu_threads, 0, 256),
+            ("COUNSEL_STT_BEAM_SIZE", self.beam_size, 1, None),
+            ("COUNSEL_STT_OLLAMA_KEEP_ALIVE", self.ollama_keep_alive_seconds, 0, None),
+        ):
+            if name == "COUNSEL_STT_OLLAMA_KEEP_ALIVE" and value is None:
+                continue
+            if type(value) is not int or value < minimum or (maximum is not None and value > maximum):
+                limit = f"{minimum}..{maximum}" if maximum is not None else f">= {minimum}"
+                raise ValueError(f"{name} must be an integer {limit}")
+
+
+def load_inference_settings(environ: Mapping[str, str]) -> InferenceSettings:
+    def integer(name: str, default: int | None) -> int | None:
+        if name not in environ:
+            return default
+        try:
+            return int(environ[name])
+        except (ValueError, TypeError):
+            raise ValueError(f"{name} must be an integer") from None
+
+    return InferenceSettings(
+        whisper_model=environ.get("COUNSEL_STT_MODEL", WHISPER_MODEL_SIZE).strip(),
+        cpu_threads=integer("COUNSEL_STT_CPU_THREADS", 0),
+        beam_size=integer("COUNSEL_STT_BEAM_SIZE", 5),
+        ollama_keep_alive_seconds=integer("COUNSEL_STT_OLLAMA_KEEP_ALIVE", None),
+    )
 
 
 class _Tee:
@@ -148,19 +189,30 @@ def is_work_hours() -> bool:
 _lock = threading.Lock()
 _model_lock = threading.Lock()
 _whisper_model: WhisperModel | None = None
+_inference_settings = InferenceSettings()
+
+
+def configure_inference(settings: InferenceSettings) -> None:
+    global _inference_settings
+    with _model_lock:
+        if _whisper_model is not None:
+            raise RuntimeError("Whisper 모델 초기화 후에는 추론 설정을 변경할 수 없습니다")
+        _inference_settings = settings
 
 
 def get_whisper_model() -> WhisperModel:
     global _whisper_model
     with _model_lock:
         if _whisper_model is None:
-            print("[초기화] Whisper large-v3 모델 로딩 중 (첫 실행 시 시간이 걸립니다)...")
+            started = time.perf_counter()
+            print(f"[초기화] Whisper {_inference_settings.whisper_model} 모델 로딩 중 (첫 실행 시 시간이 걸립니다)...")
             _whisper_model = WhisperModel(
-                WHISPER_MODEL_SIZE,
+                _inference_settings.whisper_model,
                 device="cpu",
                 compute_type="int8",
+                cpu_threads=_inference_settings.cpu_threads,
             )
-            print("[초기화] 모델 로딩 완료")
+            print(f"[초기화] 모델 로딩 완료 (소요 {time.perf_counter() - started:.3f}초)")
         return _whisper_model
 
 
@@ -245,11 +297,13 @@ def run_stt(audio_path: Path) -> str:
          (실측: 실제 발화 0.002~0.004, 환각 0.825)
     condition_on_previous_text=False는 같은 문장을 반복 생성하는 루프를 줄인다.
     """
+    started = time.perf_counter()
     print(f"[STT] 변환 중... ({audio_path.name})")
     model = get_whisper_model()
     segments, _ = model.transcribe(
         str(audio_path),
         language=LANGUAGE,
+        beam_size=_inference_settings.beam_size,
         vad_filter=True,
         condition_on_previous_text=False,
     )
@@ -266,11 +320,17 @@ def run_stt(audio_path: Path) -> str:
 
     if dropped:
         print(f"[STT] 발화로 보기 어려운 구간 {dropped}개 제외 ({audio_path.name})")
-    print(f"[STT] 완료 ({audio_path.name})")
+    print(f"[STT] 완료 ({audio_path.name}, 소요 {time.perf_counter() - started:.3f}초)")
     return "\n".join(kept)
 
 
 def run_summary(text: str, filename: str) -> str:
+    if not text.strip():
+        raise ValueError("빈 변환 텍스트는 요약할 수 없습니다")
+    started = time.perf_counter()
+    options = {}
+    if _inference_settings.ollama_keep_alive_seconds is not None:
+        options["keep_alive"] = _inference_settings.ollama_keep_alive_seconds
     print(f"[요약] 요약 중... ({filename})")
     response = ollama.chat(
         model=OLLAMA_MODEL,
@@ -278,11 +338,18 @@ def run_summary(text: str, filename: str) -> str:
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"다음 상담 내용을 요약해 주세요:\n\n{text}"},
         ],
+        **options,
     )
     summary = (response.message.content or "").strip()
     if not summary:
         raise RuntimeError("요약 응답이 비어 있음")
-    print(f"[요약] 완료 ({filename})")
+    timings = []
+    for field in ("load_duration", "prompt_eval_duration", "eval_duration"):
+        value = getattr(response, field, None)
+        if isinstance(value, (int, float)) and value >= 0:
+            timings.append(f"{field}={value / 1_000_000_000:.3f}초")
+    timing_details = f", Ollama {' '.join(timings)}" if timings else ""
+    print(f"[요약] 완료 ({filename}, 소요 {time.perf_counter() - started:.3f}초{timing_details})")
     return summary
 
 
@@ -302,13 +369,9 @@ def _record_failure(name: str) -> None:
 
 
 def process_file(audio_path: Path, processed: set[str]) -> None:
+    started = time.perf_counter()
     name = audio_path.name
     print(f"[감지] {name}")
-
-    if not wait_for_stable(audio_path):
-        print(f"[오류] 파일 안정화 시간 초과, 건너뜀: {name}")
-        _record_failure(name)
-        return
 
     stem = audio_path.stem
     txt_path = RESULTS_DIR / f"{stem}.txt"
@@ -326,6 +389,10 @@ def process_file(audio_path: Path, processed: set[str]) -> None:
         transcript = ""
 
     if not transcript:
+        if not wait_for_stable(audio_path):
+            print(f"[오류] 파일 안정화 시간 초과, 건너뜀: {name}")
+            _record_failure(name)
+            return
         try:
             transcript = run_stt(audio_path)
         except Exception as e:
@@ -362,7 +429,7 @@ def process_file(audio_path: Path, processed: set[str]) -> None:
     with _lock:
         processed.add(name)
         save_processed(processed)
-    print(f"[완료] {stem}.txt / {stem}_요약.txt 저장됨")
+    print(f"[완료] {stem}.txt / {stem}_요약.txt 저장됨 (전체 소요 {time.perf_counter() - started:.3f}초)")
 
 
 _work_queue: "queue.Queue[tuple[Path, RecordingHandler]]" = queue.Queue()
@@ -474,6 +541,16 @@ def main():
     RECORDINGS_DIR.mkdir(parents=True, exist_ok=True)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     setup_logging()
+    try:
+        settings = load_inference_settings(os.environ)
+        configure_inference(settings)
+    except (ValueError, RuntimeError) as e:
+        print(f"[설정 오류] {e}")
+        return
+    print(
+        f"[추론 설정] Whisper={settings.whisper_model}, CPU 스레드={settings.cpu_threads}, "
+        f"beam_size={settings.beam_size}, Ollama keep_alive={settings.ollama_keep_alive_seconds}"
+    )
 
     threading.Thread(target=worker_loop, daemon=True).start()
 

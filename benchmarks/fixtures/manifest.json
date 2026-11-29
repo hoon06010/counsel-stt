@@ -1,0 +1,18 @@
+{
+  "reference.txt": {
+    "bytes": 515,
+    "sha256": "6051bc4dce7edda3caf547992116f39847321c622f8d51cf3f2204f72925dcb1"
+  },
+  "synthetic-korean-quiet.m4a": {
+    "bytes": 200793,
+    "sha256": "8289a9e14817843935f3fbedd3c74e91d6083455a9df9d566315bc18f25cbf7e"
+  },
+  "synthetic-korean.m4a": {
+    "bytes": 254689,
+    "sha256": "67011cf4c0361dcbb4f387295306a7e8bd35f6fc3927fa9c1320d1c442855b0a"
+  },
+  "silence.m4a": {
+    "bytes": 1484,
+    "sha256": "30edbf53f140aabd3a3d39a2c25c51418ae7c1d6ccae9ddc4f4122d57e5732af"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "scope": "Inference path only; excludes sync, file stability, queue wait and result-file writes.",
+  "stt_only": true,
+  "profiles": [
+    {
+      "name": "baseline",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 0,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    {
+      "name": "threads2",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 2,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    }
+  ],
+  "trials": 5,
+  "environment_before": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "executable": "$REPO/.venv/bin/python",
+    "cpu_count": 8,
+    "processor": "arm",
+    "load_average": [
+      16.712890625,
+      64.44677734375,
+      68.83203125
+    ],
+    "packages": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.1",
+      "ollama": "0.6.3",
+      "av": "18.1.1",
+      "watchdog": "7.1.1",
+      "numpy": "2.5.5",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.5.0"
+    },
+    "source_sha256": "594579a6fdc9d993cf7e59d50afdd14bd8889252d8088645e704e85d1a1fa2af",
+    "benchmark_sha256": "7d65b0d985106b60e7825b4a863d1b36c50b84e5443fc660f383fdd03903e0f4",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "audio": [
+    {
+      "path": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+      "size_bytes": 254689,
+      "sha256": "67011cf4c0361dcbb4f387295306a7e8bd35f6fc3927fa9c1320d1c442855b0a"
+    }
+  ],
+  "environment_after": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "executable": "$REPO/.venv/bin/python",
+    "cpu_count": 8,
+    "processor": "arm",
+    "load_average": [
+      15.01904296875,
+      26.798828125,
+      43.62255859375
+    ],
+    "packages": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.1",
+      "ollama": "0.6.3",
+      "av": "18.1.1",
+      "watchdog": "7.1.1",
+      "numpy": "2.5.5",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.5.0"
+    },
+    "source_sha256": "594579a6fdc9d993cf7e59d50afdd14bd8889252d8088645e704e85d1a1fa2af",
+    "benchmark_sha256": "7d65b0d985106b60e7825b4a863d1b36c50b84e5443fc660f383fdd03903e0f4",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "inputs_unchanged": true
+}

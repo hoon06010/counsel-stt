@@ -1,0 +1,255 @@
+{
+  "verdict": "inconclusive",
+  "trials_per_profile_audio": 5,
+  "repetition_gate": "met",
+  "scope": "Inference path only; excludes sync, file stability, queue wait and result-file writes.",
+  "stt_only": true,
+  "end_to_end_claim": false,
+  "latency_population": "successful nonempty passes; all-attempt durations and errors also retained",
+  "cer_normalization": "Unicode NFKC, casefold, remove whitespace and Unicode punctuation; denominator is reference characters",
+  "timing_definitions": {
+    "initialization": "Whisper model load only, measured separately",
+    "initial": "first inference after Whisper load; excludes initialization",
+    "warm": "second inference on same input in same child; no output reuse"
+  },
+  "ollama_cold_state": "uncontrolled; no service unloading is performed",
+  "errors": 0,
+  "groups": [
+    {
+      "profile": "baseline",
+      "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+      "phase": "initial",
+      "attempted": 5,
+      "successful_nonempty": 5,
+      "statuses": {
+        "stt_only": 5
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 5,
+        "median_seconds": 34.52800458398997,
+        "min_seconds": 28.903671249980107,
+        "max_seconds": 39.53027437499259
+      },
+      "stt_seconds": {
+        "count": 5,
+        "median_seconds": 34.527986625005724,
+        "min_seconds": 28.90363608399639,
+        "max_seconds": 39.530242666980485
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 5,
+        "median_seconds": 34.52800458398997,
+        "min_seconds": 28.903671249980107,
+        "max_seconds": 39.53027437499259
+      }
+    },
+    {
+      "profile": "baseline",
+      "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+      "phase": "warm",
+      "attempted": 5,
+      "successful_nonempty": 5,
+      "statuses": {
+        "stt_only": 5
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 5,
+        "median_seconds": 34.37283833301626,
+        "min_seconds": 27.85465895899688,
+        "max_seconds": 44.44631120900158
+      },
+      "stt_seconds": {
+        "count": 5,
+        "median_seconds": 34.372817374998704,
+        "min_seconds": 27.854642374994,
+        "max_seconds": 44.446274917019764
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 5,
+        "median_seconds": 34.37283833301626,
+        "min_seconds": 27.85465895899688,
+        "max_seconds": 44.44631120900158
+      }
+    },
+    {
+      "profile": "threads8",
+      "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+      "phase": "initial",
+      "attempted": 5,
+      "successful_nonempty": 5,
+      "statuses": {
+        "stt_only": 5
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 5,
+        "median_seconds": 79.2364850419981,
+        "min_seconds": 73.99761474999832,
+        "max_seconds": 82.41115387500031
+      },
+      "stt_seconds": {
+        "count": 5,
+        "median_seconds": 79.23646729200846,
+        "min_seconds": 73.99758604200906,
+        "max_seconds": 82.41112054200494
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 5,
+        "median_seconds": 79.2364850419981,
+        "min_seconds": 73.99761474999832,
+        "max_seconds": 82.41115387500031
+      }
+    },
+    {
+      "profile": "threads8",
+      "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+      "phase": "warm",
+      "attempted": 5,
+      "successful_nonempty": 5,
+      "statuses": {
+        "stt_only": 5
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 5,
+        "median_seconds": 93.56803150000633,
+        "min_seconds": 72.15981462498894,
+        "max_seconds": 103.67963733299985
+      },
+      "stt_seconds": {
+        "count": 5,
+        "median_seconds": 93.56801404198632,
+        "min_seconds": 72.15979108397732,
+        "max_seconds": 103.67961841702345
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 5,
+        "median_seconds": 93.56803150000633,
+        "min_seconds": 72.15981462498894,
+        "max_seconds": 103.67963733299985
+      }
+    },
+    {
+      "profile": "greedy",
+      "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+      "phase": "initial",
+      "attempted": 5,
+      "successful_nonempty": 5,
+      "statuses": {
+        "stt_only": 5
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 5,
+        "median_seconds": 23.36113762500463,
+        "min_seconds": 21.637766333005857,
+        "max_seconds": 27.903179375018226
+      },
+      "stt_seconds": {
+        "count": 5,
+        "median_seconds": 23.361117583990563,
+        "min_seconds": 21.637742708000587,
+        "max_seconds": 27.903153834020486
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 5,
+        "median_seconds": 23.36113762500463,
+        "min_seconds": 21.637766333005857,
+        "max_seconds": 27.903179375018226
+      }
+    },
+    {
+      "profile": "greedy",
+      "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+      "phase": "warm",
+      "attempted": 5,
+      "successful_nonempty": 5,
+      "statuses": {
+        "stt_only": 5
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 5,
+        "median_seconds": 24.475861332990462,
+        "min_seconds": 22.190578791021835,
+        "max_seconds": 37.6495362080168
+      },
+      "stt_seconds": {
+        "count": 5,
+        "median_seconds": 24.47583804099122,
+        "min_seconds": 22.190552458021557,
+        "max_seconds": 37.64951779099647
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 5,
+        "median_seconds": 24.475861332990462,
+        "min_seconds": 22.190578791021835,
+        "max_seconds": 37.6495362080168
+      }
+    }
+  ],
+  "initialization": {
+    "baseline": {
+      "count": 5,
+      "median_seconds": 5.995373333018506,
+      "min_seconds": 5.345632291981019,
+      "max_seconds": 7.757684790994972
+    },
+    "threads8": {
+      "count": 5,
+      "median_seconds": 5.960850625007879,
+      "min_seconds": 5.02975429201615,
+      "max_seconds": 6.59921091599972
+    },
+    "greedy": {
+      "count": 5,
+      "median_seconds": 7.018278624978848,
+      "min_seconds": 6.099448833003407,
+      "max_seconds": 7.157397250004578
+    }
+  },
+  "review_required": [
+    "Identify the limiter from a separate profile or system counters.",
+    "Review transcript and summary quality; agreement is not correctness.",
+    "Transcript hashes are not quality proof. Silence is not successful speech work.",
+    "Compare ranges and confirm realistic data and production configuration before adoption."
+  ]
+}

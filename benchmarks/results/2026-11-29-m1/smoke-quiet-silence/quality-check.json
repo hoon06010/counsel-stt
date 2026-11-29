@@ -1,0 +1,69 @@
+{
+  "purpose": "Single-trial guard smoke check, not a speed comparison",
+  "checks": [
+    {
+      "profile": "baseline",
+      "audio": "synthetic-korean-quiet.m4a",
+      "phase": "initial",
+      "status": "stt_only",
+      "reference_normalized_cer": 0.0,
+      "empty_transcript": false
+    },
+    {
+      "profile": "baseline",
+      "audio": "synthetic-korean-quiet.m4a",
+      "phase": "warm",
+      "status": "stt_only",
+      "reference_normalized_cer": 0.0,
+      "empty_transcript": false
+    },
+    {
+      "profile": "threads2",
+      "audio": "synthetic-korean-quiet.m4a",
+      "phase": "initial",
+      "status": "stt_only",
+      "reference_normalized_cer": 0.0,
+      "empty_transcript": false
+    },
+    {
+      "profile": "threads2",
+      "audio": "synthetic-korean-quiet.m4a",
+      "phase": "warm",
+      "status": "stt_only",
+      "reference_normalized_cer": 0.0,
+      "empty_transcript": false
+    },
+    {
+      "profile": "baseline",
+      "audio": "silence.m4a",
+      "phase": "initial",
+      "status": "no_retained_speech",
+      "reference_normalized_cer": null,
+      "empty_transcript": true
+    },
+    {
+      "profile": "baseline",
+      "audio": "silence.m4a",
+      "phase": "warm",
+      "status": "no_retained_speech",
+      "reference_normalized_cer": null,
+      "empty_transcript": true
+    },
+    {
+      "profile": "threads2",
+      "audio": "silence.m4a",
+      "phase": "initial",
+      "status": "no_retained_speech",
+      "reference_normalized_cer": null,
+      "empty_transcript": true
+    },
+    {
+      "profile": "threads2",
+      "audio": "silence.m4a",
+      "phase": "warm",
+      "status": "no_retained_speech",
+      "reference_normalized_cer": null,
+      "empty_transcript": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "baseline",
+    "whisper_model": "large-v3",
+    "cpu_threads": 0,
+    "beam_size": 5,
+    "ollama_keep_alive_seconds": null
+  },
+  {
+    "name": "threads2",
+    "whisper_model": "large-v3",
+    "cpu_threads": 2,
+    "beam_size": 5,
+    "ollama_keep_alive_seconds": null
+  },
+  {
+    "name": "threads8",
+    "whisper_model": "large-v3",
+    "cpu_threads": 8,
+    "beam_size": 5,
+    "ollama_keep_alive_seconds": null
+  },
+  {
+    "name": "greedy",
+    "whisper_model": "large-v3",
+    "cpu_threads": 0,
+    "beam_size": 1,
+    "ollama_keep_alive_seconds": null
+  }
+]

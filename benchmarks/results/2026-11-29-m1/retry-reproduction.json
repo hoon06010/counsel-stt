@@ -1,0 +1,71 @@
+{
+  "scope": "process_file cached-transcript retry; real filesystem and stability sleeps; same deterministic summary stub on both sides; no model latency claim",
+  "baseline_ref": "84054cb673e01bc584f5971327aea5570014a0d5",
+  "errors": 0,
+  "results": [
+    {
+      "repetition": 1,
+      "side": "baseline",
+      "seconds": 6.024080208007945
+    },
+    {
+      "repetition": 1,
+      "side": "candidate",
+      "seconds": 0.0011628330103121698
+    },
+    {
+      "repetition": 2,
+      "side": "candidate",
+      "seconds": 0.000772458006395027
+    },
+    {
+      "repetition": 2,
+      "side": "baseline",
+      "seconds": 6.029959792009322
+    },
+    {
+      "repetition": 3,
+      "side": "baseline",
+      "seconds": 6.028718709014356
+    },
+    {
+      "repetition": 3,
+      "side": "candidate",
+      "seconds": 0.0009577090095262975
+    },
+    {
+      "repetition": 4,
+      "side": "candidate",
+      "seconds": 0.0007487920229323208
+    },
+    {
+      "repetition": 4,
+      "side": "baseline",
+      "seconds": 6.0351226670027245
+    },
+    {
+      "repetition": 5,
+      "side": "baseline",
+      "seconds": 6.014327417011373
+    },
+    {
+      "repetition": 5,
+      "side": "candidate",
+      "seconds": 0.0009756250074133277
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "count": 5,
+      "median_seconds": 6.028718709014356,
+      "min_seconds": 6.014327417011373,
+      "max_seconds": 6.0351226670027245
+    },
+    "candidate": {
+      "count": 5,
+      "median_seconds": 0.0009577090095262975,
+      "min_seconds": 0.0007487920229323208,
+      "max_seconds": 0.0011628330103121698
+    }
+  }
+}
