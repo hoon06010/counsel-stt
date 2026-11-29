@@ -13,3 +13,6 @@ results/
 .audit/
 .pytest_cache/
 benchmark-results/
+
+!benchmarks/results/
+!benchmarks/results/**

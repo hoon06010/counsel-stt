@@ -140,7 +140,7 @@ powercfg /q SCHEME_CURRENT SUB_SLEEP
 
 ### 4. Python 설치 및 패키지 설치
 
-1. [https://www.python.org/downloads/](https://www.python.org/downloads/) 에서 Python 3.12 이상을 설치합니다.  
+1. [https://www.python.org/downloads/](https://www.python.org/downloads/) 에서 Python 3.12 이상의 **Windows installer (64-bit), x64 빌드**를 설치합니다.
    설치 시 **"Add Python to PATH"** 옵션을 반드시 체크합니다.
 
 2. 이 프로젝트 폴더로 이동한 뒤 패키지를 설치합니다.
@@ -149,23 +149,46 @@ powercfg /q SCHEME_CURRENT SUB_SLEEP
 cd C:\Users\{사용자명}\Downloads\counsel-stt
 ```
 
-> **Galaxy Book4 Edge (ARM64) 전용 설치 순서**  
-> `pip install -r requirements.txt`를 바로 실행하면 `ctranslate2` 빌드 오류가 납니다.  
-> 아래 두 줄을 순서대로 실행해야 합니다.
+> **Galaxy Book4 Edge의 Python 아키텍처를 확인하세요.**
+> 이 프로젝트의 기존 Windows 운영 기록은 ARM 기기에서 x64 Python 가상환경을 사용합니다.
+> 2026-11-29 확인한 CTranslate2 4.9.1 배포에는 Windows x64 wheel이 있고 Windows ARM64 wheel은 없습니다.
+> `--only-binary`는 호환 wheel이 없으면 실패합니다. ARM64 wheel을 만들어 주는 옵션이 아닙니다.
+> 출처는 [CTranslate2 배포 파일](https://pypi.org/project/ctranslate2/#files)입니다.
+
+처음 설치한다면 먼저 사용할 Python 빌드를 확인합니다.
 
 ```powershell
-pip install ctranslate2 --only-binary :all:
-pip install faster-whisper watchdog ollama
+python -c "import sysconfig; print(sysconfig.get_platform())"
 ```
 
-`--only-binary :all:` 옵션이 소스 빌드를 차단하고 ARM64용 사전 빌드 wheel을 사용합니다.
+`win-amd64`가 출력되는 x64 Python으로 가상환경을 만듭니다.
+다른 값이 나오면 설치한 x64 `python.exe`의 전체 경로를 사용합니다.
+이미 동작하는 x64 `.venv`가 있다면 생성 단계는 건너뜁니다.
+
+```powershell
+python -m venv .venv
+```
+
+패키지 설치와 실행에는 같은 가상환경의 Python을 사용합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -c "import platform, sysconfig, sys; print(platform.machine()); print(sysconfig.get_platform()); print(sys.version)"
+```
+
+`sysconfig.get_platform()`의 `win-amd64`는 x64 Python 빌드를 뜻합니다.
+OS 아키텍처와 Python 빌드 아키텍처를 함께 기록합니다.
+
+`av<19`는 faster-whisper의 `metadata_errors` 호출과 호환되도록 제한합니다.
+PyAV 19에서 이 인자가 제거돼 실제 디코딩 오류가 재현됐습니다.
+[PyAV 변경 기록](https://pyav.basswood.io/docs/stable/development/changelog.html)을 참고하세요.
 
 ---
 
 ### 5. 실행
 
 ```powershell
-python main.py
+.\.venv\Scripts\python.exe main.py
 ```
 
 터미널에 아래와 같이 출력되면 정상입니다.
@@ -174,18 +197,18 @@ python main.py
 처리 완료 기록: 0개
 감시 폴더: C:\Users\{사용자명}\상담\recordings
 로그 파일: C:\Users\{사용자명}\상담\log.txt
-업무 시간: 평일 09:00~18:00 자동 실행
+업무 시간: 매일 09:00~20:00 자동 실행
 종료하려면 Ctrl+C
 ```
 
 화면에 나오는 모든 메시지는 `상담\log.txt`에도 시간과 함께 기록됩니다.
 
-**업무 시간(평일 09:00~18:00) 동안만 파일 감시가 활성화됩니다.**  
+**업무 시간(매일 09:00~20:00) 동안만 파일 감시가 활성화됩니다.**
 업무 시간 외에는 아래처럼 대기 상태로 유지되다가 다음 날 자동으로 재시작합니다.
 
 ```
-[대기] 05/23 18:00 업무 시간 종료 — 내일 09:00에 재시작
-[시작] 05/26 09:00 업무 시간 — 감시 시작
+[대기] 05/23 20:00 업무 시간 종료 — 내일 09:00에 재시작
+[시작] 05/24 09:00 업무 시간 — 감시 시작
 ```
 
 이후 태블릿에서 녹음을 저장하면 업무 시간 내에 자동으로 처리됩니다.
@@ -243,7 +266,7 @@ Start-ScheduledTask -TaskName "counsel-stt"
 > 실행 화면을 직접 보고 싶을 때만 `.venv\Scripts\python.exe main.py`로 실행하면 됩니다.
 
 > **업무 시간 밖에 실행하면 로그에 시작 배너만 찍히고 조용합니다.** 정상입니다.
-> 평일 09:00 전에는 감시를 시작하지 않으며(`main.py:495`), 이때는 `[대기]` 메시지도 남기지 않습니다.
+> 매일 09:00 전에는 감시를 시작하지 않으며, 이때는 `[대기]` 메시지도 남기지 않습니다.
 
 ---
 
@@ -261,16 +284,18 @@ Start-ScheduledTask -TaskName "counsel-stt"
 
 ---
 
-## 처리 속도 안내
+## 처리 시간을 측정하고 조정하기
 
-Galaxy Book4 Edge (Snapdragon X Plus, CPU 전용 기준):
+처리 시간은 CPU, Python 아키텍처, 모델, 음성 길이에 따라 달라집니다.
+기존 문서의 예상 시간은 재현 가능한 측정 기록이 없어 제거했습니다.
 
-| 녹음 길이 | STT 예상 시간 |
-|-----------|--------------|
-| 30분 | 약 10~15분 |
-| 50분 | 약 15~25분 |
+로그는 모델 로딩, STT, 요약, 파일 처리 완료 시간을 기록합니다.
+첫 STT 시간에는 모델 로딩이 포함되므로 두 시간을 합산하지 마세요.
+파일 전체 시간은 큐에서 작업을 꺼낸 이후부터 계산하며 동기화와 큐 대기는 포함하지 않습니다.
 
-Whisper large-v3 모델은 처음 실행 시 모델 파일을 다운로드합니다 (약 3GB).
+설정 방법과 반복 비교 명령은 [성능 비교 안내](docs/PERFORMANCE.md)를 참고하세요.
+기본값은 large-v3, CPU INT8, beam 5를 유지합니다.
+모델이나 beam을 바꾸면 인식 결과가 달라질 수 있으므로 한국어 녹음으로 비교한 뒤 적용하세요.
 
 ---
 
@@ -292,6 +317,16 @@ Syncthing이 실행 중인지, 두 기기가 연결되어 있는지 확인합니
 ---
 
 ## 변경 내역
+
+### 2026-11-29
+
+- 저장된 전사문을 사용하는 요약 재시도에서 불필요한 원본 음성 안정화 대기를 제거합니다.
+- 추론 설정을 환경변수로 조절하고 잘못된 설정은 워커 시작 전에 로그에 남깁니다.
+- 모델 로딩, STT, 요약, 완료 시간과 Ollama가 제공하는 단계별 시간을 기록합니다.
+- 운영 처리 이력과 분리된 반복 비교 도구를 추가합니다.
+- PyAV 19의 디코딩 API 불일치를 피하도록 의존성을 제한합니다.
+- Windows ARM 설치 설명과 측정 근거가 없는 예상 시간을 정정합니다.
+
 
 ### 2026-07-25 (2차 — 윈도우 테스트 반영)
 
@@ -340,3 +375,5 @@ ARM64 전용 설치 명령을 사용해야 합니다 (설치 순서 4번 참고)
 평일 09:00~18:00에만 파일 감시가 활성화되도록 변경했습니다.  
 업무 시간 외에는 대기 상태로 유지되며, 다음 업무 시간이 되면 자동으로 재시작합니다.  
 Windows 시작 시 자동 실행(작업 스케줄러)과 함께 설정하면 별도 조작 없이 운영할 수 있습니다.
+
+2026-11-29의 변경, 실제 측정값과 한계는 [성능 개선 결과](docs/PERFORMANCE_RESULTS.md)에 기록했습니다.

@@ -1,0 +1,462 @@
+[
+  {
+    "profile": {
+      "name": "baseline",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 0,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 1,
+    "initialization_seconds": 5.193915957992431,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 33.526885833998676,
+        "summary_seconds": null,
+        "total_seconds": 33.52691945899278,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 33.86708420800278,
+        "summary_seconds": null,
+        "total_seconds": 33.867100708012,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 0.2859163749963045,
+    "process_seconds": 73.17529658298008,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-001-audio-001-baseline"
+  },
+  {
+    "profile": {
+      "name": "threads2",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 2,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 1,
+    "initialization_seconds": 5.513188874989282,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 23.017410458996892,
+        "summary_seconds": null,
+        "total_seconds": 23.01743512498797,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 24.768490958987968,
+        "summary_seconds": null,
+        "total_seconds": 24.76851370901568,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 0.6156441250059288,
+    "process_seconds": 54.23104549999698,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-001-audio-001-threads2"
+  },
+  {
+    "profile": {
+      "name": "threads2",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 2,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 2,
+    "initialization_seconds": 5.3277280000038445,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 34.171146167005645,
+        "summary_seconds": null,
+        "total_seconds": 34.171168417000445,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 35.48385854199296,
+        "summary_seconds": null,
+        "total_seconds": 35.48388345798594,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 0.7172614169830922,
+    "process_seconds": 76.07721099999617,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-002-audio-001-threads2"
+  },
+  {
+    "profile": {
+      "name": "baseline",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 0,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 2,
+    "initialization_seconds": 6.066051708010491,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 34.68042812499334,
+        "summary_seconds": null,
+        "total_seconds": 34.68045616699965,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 45.41443133400753,
+        "summary_seconds": null,
+        "total_seconds": 45.414457584003685,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 0.6707844579941593,
+    "process_seconds": 87.19983483300894,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-002-audio-001-baseline"
+  },
+  {
+    "profile": {
+      "name": "baseline",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 0,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 3,
+    "initialization_seconds": 5.821711541997502,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 42.75744629200199,
+        "summary_seconds": null,
+        "total_seconds": 42.7574695420044,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 43.84762729200884,
+        "summary_seconds": null,
+        "total_seconds": 43.847651499992935,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 0.8213827919971664,
+    "process_seconds": 93.65598620800301,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-003-audio-001-baseline"
+  },
+  {
+    "profile": {
+      "name": "threads2",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 2,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 3,
+    "initialization_seconds": 6.098524208995514,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 31.85712583400891,
+        "summary_seconds": null,
+        "total_seconds": 31.85714766700403,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 33.87495637498796,
+        "summary_seconds": null,
+        "total_seconds": 33.87497816700488,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 0.7513418750022538,
+    "process_seconds": 72.97445404200698,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-003-audio-001-threads2"
+  },
+  {
+    "profile": {
+      "name": "threads2",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 2,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 4,
+    "initialization_seconds": 5.9319883749994915,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 28.639413500000956,
+        "summary_seconds": null,
+        "total_seconds": 28.639431374991545,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 24.959236249997048,
+        "summary_seconds": null,
+        "total_seconds": 24.95925775001524,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 0.7686840830137953,
+    "process_seconds": 60.568148499995004,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-004-audio-001-threads2"
+  },
+  {
+    "profile": {
+      "name": "baseline",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 0,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 4,
+    "initialization_seconds": 5.477026500011561,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 25.108361958991736,
+        "summary_seconds": null,
+        "total_seconds": 25.108388541993918,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 24.517246875009732,
+        "summary_seconds": null,
+        "total_seconds": 24.51726408401737,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 0.6070534170139581,
+    "process_seconds": 55.974464958999306,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-004-audio-001-baseline"
+  },
+  {
+    "profile": {
+      "name": "baseline",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 0,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 5,
+    "initialization_seconds": 5.756121666985564,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 36.017928207991645,
+        "summary_seconds": null,
+        "total_seconds": 36.017966707993764,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 41.560862832993735,
+        "summary_seconds": null,
+        "total_seconds": 41.56088858298608,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 0.585268583992729,
+    "process_seconds": 84.62473150002188,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-005-audio-001-baseline"
+  },
+  {
+    "profile": {
+      "name": "threads2",
+      "whisper_model": "$MODEL_SNAPSHOT",
+      "cpu_threads": 2,
+      "beam_size": 5,
+      "ollama_keep_alive_seconds": null
+    },
+    "audio": "$REPO/.audit/performance-2026-11-29/fixtures/korean.m4a",
+    "trial": 5,
+    "initialization_seconds": 7.95732504100306,
+    "errors": [],
+    "passes": [
+      {
+        "phase": "initial",
+        "status": "stt_only",
+        "stt_seconds": 29.710195999999996,
+        "summary_seconds": null,
+        "total_seconds": 29.710220250010025,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      },
+      {
+        "phase": "warm",
+        "status": "stt_only",
+        "stt_seconds": 32.021427458996186,
+        "summary_seconds": null,
+        "total_seconds": 32.02144829198369,
+        "transcript": "오늘은 지난 일주일 동안 어떻게 지냈는지 이야기해 보겠습니다.\n월요일에는 일찍 잠들었지만 화요일에는 잠을 잘 이루지 못했습니다.\n아침에는 가볍게 산책하고 저녁에는 휴대전화를 조금 덜 사용하려고 했습니다.\n다음 주에는 매일 같은 시간에 일어나고 식사를 거르지 않는 것을 목표로 정했습니다.\n이번 녹음은 프로그램의 속도와 음성 인식 결과를 확인하기 위한 가상의 예시입니다.",
+        "summary": null,
+        "errors": [],
+        "baseline_normalized_cer": 0.0,
+        "baseline_exact_agreement": true,
+        "reference_normalized_cer": 0.0
+      }
+    ],
+    "ollama_cold_state": "uncontrolled",
+    "import_and_configure_seconds": 2.4412876250280533,
+    "process_seconds": 72.65406658299617,
+    "returncode": 0,
+    "artifacts": "$REPO/.audit/performance-2026-11-29/comparison-threads2/trial-005-audio-001-threads2"
+  }
+]

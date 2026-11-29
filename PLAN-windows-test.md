@@ -2,14 +2,14 @@
 
 대상: Galaxy Book4 Edge (Windows on ARM / Snapdragon X) — 윈도우 PC의 Claude Code로 진행
 작성일: 2026-07-25
-기준 코드: `main.py` (341줄) — `python -m py_compile main.py` 통과, 문법 오류 없음
+아래 A장 코드 인용은 2026-07-25 당시 점검 기록입니다. 현재 구현의 줄 번호나 미해결 목록으로 사용하지 않습니다.
 
 > 이 문서는 이전 `CLAUDE.md`의 테스트 계획(T1~T5)과 신규 코드 점검 결과를 **현재 코드 기준으로 통합**한 것입니다.
 > 구 계획의 T1(동시 추론)·T4(빈 STT 요약)는 이미 수정되어 제외했습니다. 아래 "해결된 이슈" 참고.
 
 ---
 
-## 0. 이미 해결된 이슈 (재테스트 불필요)
+## 0. 이미 해결된 이슈와 회귀 확인
 
 | 구 항목 | 내용 | 현재 상태 |
 |---|---|---|
@@ -19,6 +19,19 @@
 구 `CLAUDE.md`의 줄 번호 인용은 현재 파일과 맞지 않으니 참고하지 마세요.
 
 ---
+
+## 2026-11-29 성능 변경 검증
+
+- [x] 로컬 동작 회귀 검증과 실제 PyAV 오디오 디코딩 검증을 추가했습니다.
+- [x] 설정 기본값은 large-v3, CPU INT8, beam 5로 유지합니다.
+- [ ] 대상 Windows PC에서 `python -m pytest -q`를 실행합니다.
+- [ ] `docs/PERFORMANCE.md`에 따라 같은 한국어 녹음을 설정별 최소 5회 비교합니다.
+- [ ] 원문 누락, 부정 표현, 숫자, 요약의 근거를 확인합니다.
+- [ ] 무음은 요약하지 않고 요약 실패 재시도는 저장된 텍스트를 재사용하는지 확인합니다.
+- [ ] 실제 작업 스케줄러 환경변수 적용과 로그의 단계별 시간을 확인합니다.
+
+A-1~A-6은 저장소 변경 기록상 2026-07-25에 수정됐습니다.
+아래는 당시 오류와 재현 절차를 설명하는 역사 기록입니다. 현재 오류로 취급하지 않습니다.
 
 ## A. 코드 점검 결과 (실행 전 확인 필요)
 
@@ -137,16 +150,10 @@ STT 실패(`main.py:189`)나 텍스트 저장 실패(`main.py:203`) 시 `process
 
 ### 공통 준비
 
-```powershell
-# 초기화 (각 테스트 시작 전)
-Remove-Item -Recurse -Force ~/상담 -ErrorAction SilentlyContinue
-python -c "
-from pathlib import Path
-(Path.home() / '상담/recordings').mkdir(parents=True, exist_ok=True)
-(Path.home() / '상담/results').mkdir(parents=True, exist_ok=True)
-print('디렉터리 생성 완료')
-"
-```
+운영 `~/상담` 폴더를 삭제하지 않습니다. 실제 녹음이 있는 PC에서는 아래 옛 초기화 절차를 실행하지 않습니다.
+성능 비교는 명시적으로 지정한 평가 파일과 새 출력 폴더를 사용하는 `benchmark.py`로 실행합니다.
+감시와 복구 절차는 별도 테스트 계정 또는 비어 있는 테스트 환경에서만 확인합니다.
+
 
 **테스트용 오디오 준비** — A-7 때문에 반드시 `.m4a`여야 합니다.
 
@@ -172,7 +179,7 @@ ffmpeg -f lavfi -i "sine=frequency=440:duration=60" -c:a aac -b:a 128k test_larg
 
 ```powershell
 python --version                                          # 3.12+ 인지
-python -c "import platform; print(platform.machine())"    # ARM64 확인
+python -c "import platform, sysconfig, sys; print(platform.machine()); print(sysconfig.get_platform()); print(sys.version)"
 pip show ollama ctranslate2 faster-whisper av
 ollama list                                               # exaone3.5:7.8b 있는지
 ```

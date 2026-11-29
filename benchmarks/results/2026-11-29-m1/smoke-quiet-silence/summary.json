@@ -1,0 +1,319 @@
+{
+  "verdict": "inconclusive",
+  "trials_per_profile_audio": 1,
+  "repetition_gate": "insufficient_trials",
+  "scope": "Inference path only; excludes sync, file stability, queue wait and result-file writes.",
+  "stt_only": true,
+  "end_to_end_claim": false,
+  "latency_population": "successful nonempty passes; all-attempt durations and errors also retained",
+  "cer_normalization": "Unicode NFKC, casefold, remove whitespace and Unicode punctuation; denominator is reference characters",
+  "timing_definitions": {
+    "initialization": "Whisper model load only, measured separately",
+    "initial": "first inference after Whisper load; excludes initialization",
+    "warm": "second inference on same input in same child; no output reuse"
+  },
+  "ollama_cold_state": "uncontrolled; no service unloading is performed",
+  "errors": 0,
+  "groups": [
+    {
+      "profile": "baseline",
+      "audio": "$REPO/benchmarks/fixtures/synthetic-korean-quiet.m4a",
+      "phase": "initial",
+      "attempted": 1,
+      "successful_nonempty": 1,
+      "statuses": {
+        "stt_only": 1
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 1,
+        "median_seconds": 29.511048790998757,
+        "min_seconds": 29.511048790998757,
+        "max_seconds": 29.511048790998757
+      },
+      "stt_seconds": {
+        "count": 1,
+        "median_seconds": 29.51102637499571,
+        "min_seconds": 29.51102637499571,
+        "max_seconds": 29.51102637499571
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 1,
+        "median_seconds": 29.511048790998757,
+        "min_seconds": 29.511048790998757,
+        "max_seconds": 29.511048790998757
+      }
+    },
+    {
+      "profile": "baseline",
+      "audio": "$REPO/benchmarks/fixtures/synthetic-korean-quiet.m4a",
+      "phase": "warm",
+      "attempted": 1,
+      "successful_nonempty": 1,
+      "statuses": {
+        "stt_only": 1
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 1,
+        "median_seconds": 39.435296625015326,
+        "min_seconds": 39.435296625015326,
+        "max_seconds": 39.435296625015326
+      },
+      "stt_seconds": {
+        "count": 1,
+        "median_seconds": 39.4352798750042,
+        "min_seconds": 39.4352798750042,
+        "max_seconds": 39.4352798750042
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 1,
+        "median_seconds": 39.435296625015326,
+        "min_seconds": 39.435296625015326,
+        "max_seconds": 39.435296625015326
+      }
+    },
+    {
+      "profile": "baseline",
+      "audio": "$REPO/benchmarks/fixtures/silence.m4a",
+      "phase": "initial",
+      "attempted": 1,
+      "successful_nonempty": 0,
+      "statuses": {
+        "no_retained_speech": 1
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 1,
+        "median_seconds": 0.2852968749939464,
+        "min_seconds": 0.2852968749939464,
+        "max_seconds": 0.2852968749939464
+      },
+      "stt_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      }
+    },
+    {
+      "profile": "baseline",
+      "audio": "$REPO/benchmarks/fixtures/silence.m4a",
+      "phase": "warm",
+      "attempted": 1,
+      "successful_nonempty": 0,
+      "statuses": {
+        "no_retained_speech": 1
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 1,
+        "median_seconds": 0.03529287499259226,
+        "min_seconds": 0.03529287499259226,
+        "max_seconds": 0.03529287499259226
+      },
+      "stt_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      }
+    },
+    {
+      "profile": "threads2",
+      "audio": "$REPO/benchmarks/fixtures/synthetic-korean-quiet.m4a",
+      "phase": "initial",
+      "attempted": 1,
+      "successful_nonempty": 1,
+      "statuses": {
+        "stt_only": 1
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 1,
+        "median_seconds": 35.821107499999925,
+        "min_seconds": 35.821107499999925,
+        "max_seconds": 35.821107499999925
+      },
+      "stt_seconds": {
+        "count": 1,
+        "median_seconds": 35.821055042004446,
+        "min_seconds": 35.821055042004446,
+        "max_seconds": 35.821055042004446
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 1,
+        "median_seconds": 35.821107499999925,
+        "min_seconds": 35.821107499999925,
+        "max_seconds": 35.821107499999925
+      }
+    },
+    {
+      "profile": "threads2",
+      "audio": "$REPO/benchmarks/fixtures/synthetic-korean-quiet.m4a",
+      "phase": "warm",
+      "attempted": 1,
+      "successful_nonempty": 1,
+      "statuses": {
+        "stt_only": 1
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 1,
+        "median_seconds": 42.6692290409992,
+        "min_seconds": 42.6692290409992,
+        "max_seconds": 42.6692290409992
+      },
+      "stt_seconds": {
+        "count": 1,
+        "median_seconds": 42.66921612501028,
+        "min_seconds": 42.66921612501028,
+        "max_seconds": 42.66921612501028
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 1,
+        "median_seconds": 42.6692290409992,
+        "min_seconds": 42.6692290409992,
+        "max_seconds": 42.6692290409992
+      }
+    },
+    {
+      "profile": "threads2",
+      "audio": "$REPO/benchmarks/fixtures/silence.m4a",
+      "phase": "initial",
+      "attempted": 1,
+      "successful_nonempty": 0,
+      "statuses": {
+        "no_retained_speech": 1
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 1,
+        "median_seconds": 0.14734129200223833,
+        "min_seconds": 0.14734129200223833,
+        "max_seconds": 0.14734129200223833
+      },
+      "stt_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      }
+    },
+    {
+      "profile": "threads2",
+      "audio": "$REPO/benchmarks/fixtures/silence.m4a",
+      "phase": "warm",
+      "attempted": 1,
+      "successful_nonempty": 0,
+      "statuses": {
+        "no_retained_speech": 1
+      },
+      "errors": 0,
+      "all_attempts_total_seconds": {
+        "count": 1,
+        "median_seconds": 0.03037087499978952,
+        "min_seconds": 0.03037087499978952,
+        "max_seconds": 0.03037087499978952
+      },
+      "stt_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "summary_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      },
+      "total_seconds": {
+        "count": 0,
+        "median_seconds": null,
+        "min_seconds": null,
+        "max_seconds": null
+      }
+    }
+  ],
+  "initialization": {
+    "baseline": {
+      "count": 2,
+      "median_seconds": 5.915012083496549,
+      "min_seconds": 5.392125167010818,
+      "max_seconds": 6.437898999982281
+    },
+    "threads2": {
+      "count": 2,
+      "median_seconds": 6.328285521012731,
+      "min_seconds": 5.788000583008397,
+      "max_seconds": 6.868570459017064
+    }
+  },
+  "review_required": [
+    "Identify the limiter from a separate profile or system counters.",
+    "Review transcript and summary quality; agreement is not correctness.",
+    "Transcript hashes are not quality proof. Silence is not successful speech work.",
+    "Compare ranges and confirm realistic data and production configuration before adoption."
+  ]
+}
