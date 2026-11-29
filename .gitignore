@@ -9,3 +9,7 @@ log.old.txt
 processed.json
 recordings/
 results/
+
+.audit/
+.pytest_cache/
+benchmark-results/
