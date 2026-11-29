@@ -373,11 +373,6 @@ def process_file(audio_path: Path, processed: set[str]) -> None:
     name = audio_path.name
     print(f"[감지] {name}")
 
-    if not wait_for_stable(audio_path):
-        print(f"[오류] 파일 안정화 시간 초과, 건너뜀: {name}")
-        _record_failure(name)
-        return
-
     stem = audio_path.stem
     txt_path = RESULTS_DIR / f"{stem}.txt"
 
@@ -394,6 +389,10 @@ def process_file(audio_path: Path, processed: set[str]) -> None:
         transcript = ""
 
     if not transcript:
+        if not wait_for_stable(audio_path):
+            print(f"[오류] 파일 안정화 시간 초과, 건너뜀: {name}")
+            _record_failure(name)
+            return
         try:
             transcript = run_stt(audio_path)
         except Exception as e:
