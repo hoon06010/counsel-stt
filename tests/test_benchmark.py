@@ -135,7 +135,7 @@ class BenchmarkTests(unittest.TestCase):
 
     def test_parent_interleaves_and_counts_child_crash(self):
         order = []
-        def child(command, stdout, stderr):
+        def child(command, stdout, stderr, env):
             request = json.loads(Path(command[-1]).read_text(encoding="utf-8"))
             order.append(request["profile"]["name"])
             stderr.write("full diagnostic\n" * 2000)

@@ -214,7 +214,8 @@ def aggregate(results, profiles, trials, stt_only, reference=None):
 
 def environment():
     packages = {}
-    for name in ("faster-whisper", "ctranslate2", "ollama", "av", "watchdog"):
+    for name in ("faster-whisper", "ctranslate2", "ollama", "av", "watchdog",
+                 "numpy", "onnxruntime", "tokenizers", "huggingface-hub"):
         try:
             packages[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
@@ -286,7 +287,8 @@ def run_benchmark(args):
                 with (sample_dir / "stdout.log").open("w", encoding="utf-8") as stdout, (sample_dir / "stderr.log").open("w", encoding="utf-8") as stderr:
                     try:
                         process = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--worker",
-                                                  str(sample_dir / "request.json")], stdout=stdout, stderr=stderr)
+                                                  str(sample_dir / "request.json")], stdout=stdout, stderr=stderr,
+                                                  env=os.environ | {"PYTHONIOENCODING": "utf-8"})
                         returncode = process.returncode
                     except OSError:
                         traceback.print_exc(file=stderr)
@@ -315,6 +317,9 @@ def run_benchmark(args):
     if manifest["environment_before"]["source_sha256"] != manifest["environment_after"]["source_sha256"]:
         summary["errors"] += 1
         summary["review_required"].append("Production source changed while benchmarking; results are invalid.")
+    if manifest["environment_before"].get("benchmark_sha256") != manifest["environment_after"].get("benchmark_sha256"):
+        summary["errors"] += 1
+        summary["review_required"].append("Benchmark source changed while benchmarking; results are invalid.")
     save_json(output / "samples.json", results)
     save_json(output / "summary.json", summary)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
